@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sira Tiara Wangi — 20th Birthday</title>
+<meta name="description" content="A little website, made with a lot of love. Happy 20th Birthday, Sira Tiara Wangi." />
+<meta name="theme-color" content="#405846" />
+<meta property="og:title" content="Sira Tiara Wangi — 20th Birthday" />
+<meta property="og:description" content="A little website, made with a lot of love." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23405846'/%3E%3Cg fill='none' stroke='%23D9A6AD' stroke-width='3'%3E%3Cellipse cx='50' cy='32' rx='8' ry='16'/%3E%3Cellipse cx='50' cy='32' rx='8' ry='16' transform='rotate(72 50 50)'/%3E%3Cellipse cx='50' cy='32' rx='8' ry='16' transform='rotate(144 50 50)'/%3E%3Cellipse cx='50' cy='32' rx='8' ry='16' transform='rotate(216 50 50)'/%3E%3Cellipse cx='50' cy='32' rx='8' ry='16' transform='rotate(288 50 50)'/%3E%3C/g%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="src/css/main.css">
+<link rel="stylesheet" href="src/css/animations.css">
+<link rel="stylesheet" href="src/css/responsive.css">
+<!-- [BARU] layer sinematik (tambahan, tidak menimpa CSS lain) -->
+<link rel="stylesheet" href="src/css/cinematic.css">
+<!-- [BARU] layar Gift Surprise sebelum Opening Cover -->
+<link rel="stylesheet" href="src/css/gift.css">
+<script>document.documentElement.classList.add('js', 'is-scroll-locked');</script>
+<noscript><style>.gift{display:none!important}.cover{display:none!important}html.is-scroll-locked,body.is-scroll-locked,body{overflow:auto!important}#site{opacity:1!important}</style></noscript>
+</head>
+
+<body class="is-scroll-locked">
+
+<!-- ===================== SVG SPRITE ===================== -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="i-branch" viewBox="0 0 120 260">
+      <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 256V10"/>
+        <path d="M60 70C38 70 24 56 24 36c22 0 36 14 36 34Z"/>
+        <path d="M60 70c22 0 36-14 36-34-22 0-36 14-36 34Z"/>
+        <path d="M60 132c-22 0-36-14-36-34 22 0 36 14 36 34Z"/>
+        <path d="M60 132c22 0 36-14 36-34-22 0-36 14-36 34Z"/>
+        <path d="M60 194c-22 0-36-14-36-34 22 0 36 14 36 34Z"/>
+        <path d="M60 194c22 0 36-14 36-34-22 0-36 14-36 34Z"/>
+      </g>
+    </symbol>
+    <symbol id="i-flower" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <ellipse cx="50" cy="30" rx="8.5" ry="18"/>
+        <ellipse cx="50" cy="30" rx="8.5" ry="18" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="30" rx="8.5" ry="18" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="30" rx="8.5" ry="18" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="30" rx="8.5" ry="18" transform="rotate(288 50 50)"/>
+        <circle cx="50" cy="50" r="3.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 100 100">
+      <path d="M50 84S14 62 14 38a20 20 0 0 1 36-12 20 20 0 0 1 36 12c0 24-36 46-36 46Z"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ===================== 00 · GIFT SURPRISE ===================== -->
+<!-- Layar kejutan sebelum Opening Cover. Kotak hadiah 3D + pita +
+     ornamen bunga. Semua animasi dibangun dengan GSAP di src/js/gift.js. -->
+<section class="gift" id="gift" aria-labelledby="giftTitle">
+  <div class="gift__glow" aria-hidden="true"></div>
+  <div class="gift__ornaments" aria-hidden="true">
+    <svg class="gift__orn gift__orn--tl"><use href="#i-branch"/></svg>
+    <svg class="gift__orn gift__orn--br"><use href="#i-branch"/></svg>
+    <svg class="gift__orn gift__orn--fl"><use href="#i-flower"/></svg>
+    <svg class="gift__orn gift__orn--fr"><use href="#i-flower"/></svg>
+  </div>
+
+  <div class="gift__inner">
+    <h1 class="gift__title" id="giftTitle">A Little Surprise <em>For You</em></h1>
+    <p class="gift__subtitle">Something special is waiting for you</p>
+
+    <button class="gift__box" id="giftBox" type="button" aria-label="Tap to Open — buka kotak hadiah">
+      <span class="gift__box-inner" aria-hidden="true">
+        <span class="gift__shadow"></span>
+        <span class="gift__body">
+          <span class="gift__face gift__face--top"></span>
+          <span class="gift__face gift__face--right"></span>
+          <span class="gift__face gift__face--front"></span>
+        </span>
+        <span class="gift__lid">
+          <span class="gift__lid-top"></span>
+          <span class="gift__lid-front"></span>
+        </span>
+        <span class="gift__ribbon-v"></span>
+        <span class="gift__ribbon-h"></span>
+        <span class="gift__bow"><span class="gift__bow-knot"></span></span>
+        <span class="gift__flower"><svg viewBox="0 0 100 100"><use href="#i-flower"/></svg></span>
+      </span>
+      <span class="gift__light" aria-hidden="true"></span>
+    </button>
+
+    <button class="gift__cta" id="giftOpenBtn" type="button">Tap to Open</button>
+  </div>
+
+  <canvas class="gift__fx" id="giftFx" aria-hidden="true"></canvas>
+  <div class="gift__flash" id="giftFlash" aria-hidden="true"></div>
+</section>
+
+<!-- ===================== 01 · COVER ===================== -->
+<!-- inert + is-pending: cover menunggu layar hadiah selesai (lihat gift.js). -->
+<div class="cover is-pending" id="cover" inert aria-hidden="true">
+  <!-- foto latar khusus Opening (sumber: src/data/opening-photos.js → OPENING_BACKGROUND) -->
+  <div class="cover__bg" aria-hidden="true">
+    <img class="cover__bg-img" id="coverBgImg" alt="" decoding="async">
+    <div class="cover__bg-tint"></div>
+  </div>
+
+  <div class="cover__panels" aria-hidden="true">
+    <div class="cover__panel cover__panel--left"></div>
+    <div class="cover__panel cover__panel--right"></div>
+  </div>
+
+  <!-- foto asli dari content.js disusun di sini oleh main.js -->
+  <div class="cover__collage" id="coverCollage" aria-hidden="true">
+    <div class="cover__veil"></div>
+  </div>
+
+  <div class="cover__ornaments" aria-hidden="true">
+    <svg class="ornament ornament--tl"><use href="#i-branch"/></svg>
+    <svg class="ornament ornament--br"><use href="#i-branch"/></svg>
+    <svg class="ornament ornament--fl"><use href="#i-flower"/></svg>
+    <svg class="ornament ornament--fr"><use href="#i-flower"/></svg>
+    <svg class="ornament ornament--rm"><use href="#i-branch"/></svg>
+    <svg class="ornament ornament--rmf"><use href="#i-flower"/></svg>
+  </div>
+
+  <div class="cover__content" id="coverContent">
+    <p class="eyebrow eyebrow--light" id="coverEyebrow"></p>
+    <p class="cover__turning" id="coverTurning"></p>
+    <p class="cover__name" id="coverName"></p>
+    <div class="cover__rule" aria-hidden="true"></div>
+    <p class="cover__date" id="coverDate"></p>
+    <p class="cover__note" id="coverNote"></p>
+
+    <div class="cover__countdown" id="coverCountdown" data-countdown-root
+         data-countdown-msg="coverCountdownMessage"
+         data-countdown-a11y="coverCountdownA11y" aria-hidden="true">
+      <div class="countdown__cell"><span class="countdown__num" data-cd="days">00</span><span class="countdown__label">Days</span></div>
+      <div class="countdown__cell"><span class="countdown__num" data-cd="hours">00</span><span class="countdown__label">Hours</span></div>
+      <div class="countdown__cell"><span class="countdown__num" data-cd="minutes">00</span><span class="countdown__label">Minutes</span></div>
+      <div class="countdown__cell"><span class="countdown__num" data-cd="seconds">00</span><span class="countdown__label">Seconds</span></div>
+    </div>
+    <p class="countdown__message cover__countdown-msg" id="coverCountdownMessage" hidden></p>
+    <!-- ringkasan untuk pembaca layar, diperbarui sekali per menit -->
+    <p class="sr-only" id="coverCountdownA11y" role="status" aria-live="polite"></p>
+
+    <div class="cover__actions">
+      <button class="btn btn--ghost" id="openBtn" type="button">
+        <span id="openBtnLabel">Open Your Surprise</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SITE ===================== -->
+<div class="site" id="site" inert>
+
+  <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+
+  <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Putar musik latar">
+    <span class="music-btn__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="music-btn__label">Music</span>
+  </button>
+
+  <nav class="dot-nav" id="dotNav" aria-label="Navigasi bagian"></nav>
+
+  <main id="main">
+
+    <!-- ============ 02 · HERO ============ -->
+    <section class="scene scene--hero" id="hero" data-nav="The Special Girl" aria-labelledby="heroName">
+      <div class="scene__inner hero">
+        <div class="hero__media">
+          <div class="hero__frame">
+            <img class="hero__img" id="heroImg" alt="Sira Tiara Wangi" loading="eager" decoding="async">
+          </div>
+          <span class="hero__num" aria-hidden="true">20</span>
+        </div>
+
+        <div class="hero__body">
+          <p class="eyebrow" id="heroEyebrow"></p>
+          <h1 class="hero__name" id="heroName"></h1>
+          <p class="hero__headline" id="heroHeadline"></p>
+          <p class="hero__text" id="heroText"></p>
+          <div class="hero__meta" id="heroMeta"></div>
+
+          <div class="countdown" id="countdown" data-countdown-root
+               data-countdown-msg="countdownMessage"
+               data-countdown-a11y="countdownA11y" aria-hidden="true">
+            <div class="countdown__cell"><span class="countdown__num" data-cd="days">00</span><span class="countdown__label">Days</span></div>
+            <div class="countdown__cell"><span class="countdown__num" data-cd="hours">00</span><span class="countdown__label">Hours</span></div>
+            <div class="countdown__cell"><span class="countdown__num" data-cd="minutes">00</span><span class="countdown__label">Minutes</span></div>
+            <div class="countdown__cell"><span class="countdown__num" data-cd="seconds">00</span><span class="countdown__label">Seconds</span></div>
+          </div>
+          <p class="countdown__message" id="countdownMessage" hidden></p>
+          <!-- ringkasan untuk pembaca layar, diperbarui sekali per menit -->
+          <p class="sr-only" id="countdownA11y" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <button class="scroll-cue" id="scrollCue" type="button" aria-label="Gulir ke bagian berikutnya">
+        <span></span>
+      </button>
+    </section>
+
+    <!-- ============ 03 · INTRO ============ -->
+    <section class="scene scene--intro" id="intro" data-nav="A Little Introduction">
+      <div class="scene__inner intro">
+        <p class="scene__label"><span>03</span> A Little Introduction</p>
+        <h2 class="intro__statement" id="introStatement"></h2>
+        <div class="intro__grid">
+          <p class="intro__text" id="introText"></p>
+          <figure class="intro__figure">
+            <img class="intro__img" id="introImg" alt="" loading="lazy" decoding="async">
+            <figcaption id="introCaption"></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · MEMORIES ============ -->
+    <section class="scene scene--memories" id="memories" data-nav="Our Little Memories">
+      <div class="scene__inner">
+        <header class="scene__head">
+          <p class="scene__label"><span>04</span> Our Little Memories</p>
+          <h2 class="scene__title">Little moments,<br><em>kept forever</em></h2>
+        </header>
+        <div class="gallery" id="gallery"></div>
+        <p class="gallery__hint">Tap a photo to see it closer.</p>
+      </div>
+    </section>
+
+    <!-- ============ 05 · STORY ============ -->
+    <section class="scene scene--story" id="story" data-nav="Our Journey">
+      <div class="scene__inner">
+        <header class="scene__head">
+          <p class="scene__label"><span>05</span> Our Journey</p>
+          <h2 class="scene__title">The story <em>so far</em></h2>
+        </header>
+        <div class="timeline" id="timeline">
+          <div class="timeline__line" aria-hidden="true"><span id="timelineProgress"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · LITTLE THINGS ============ -->
+    <section class="scene scene--little" id="little" data-nav="Little Things About You">
+      <div class="scene__inner">
+        <header class="scene__head scene__head--center">
+          <p class="scene__label"><span>06</span> Little Things About You</p>
+          <h2 class="scene__title">Hal-hal kecil yang<br><em>membuatmu, kamu</em></h2>
+        </header>
+        <div class="little-grid" id="littleGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 07 · LETTER ============ -->
+    <section class="scene scene--letter" id="letter" data-nav="A Letter For You">
+      <div class="scene__inner letter">
+        <header class="scene__head scene__head--center">
+          <p class="scene__label"><span>07</span> A Letter For You</p>
+          <h2 class="scene__title">Ada surat <em>untukmu</em></h2>
+        </header>
+
+        <div class="letter-stage" id="letterStage">
+          <div class="envelope" id="envelope" aria-hidden="true">
+            <div class="envelope__body"></div>
+            <div class="envelope__paper"></div>
+            <div class="envelope__front"></div>
+            <div class="envelope__flap"></div>
+            <span class="envelope__seal">S</span>
+          </div>
+
+          <article class="letter-card" id="letterCard">
+            <p class="letter-card__date" id="letterDate"></p>
+            <h3 class="letter-card__title" id="letterTitle"></h3>
+            <div class="letter-card__body" id="letterBody"></div>
+            <p class="letter-card__sign" id="letterSign"></p>
+          </article>
+        </div>
+
+        <div class="letter-actions">
+          <button class="btn btn--solid" id="readLetterBtn" type="button">Read My Letter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 · BIRTHDAY ============ -->
+    <section class="scene scene--birthday" id="birthday" data-nav="Chapter Twenty">
+      <div class="scene__inner birthday">
+        <p class="scene__label scene__label--light"><span>08</span> Chapter Twenty</p>
+
+        <div class="birthday__stage">
+          <span class="birthday__twenty" aria-hidden="true">20</span>
+
+          <div class="birthday__content">
+            <h2 class="birthday__title" id="birthdayTitle"></h2>
+            <p class="birthday__text" id="birthdayText"></p>
+
+            <div class="cake" aria-hidden="true">
+              <svg viewBox="0 0 240 200" class="cake__svg">
+                <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M28 180h184"/>
+                  <path d="M46 180v-46a10 10 0 0 1 10-10h128a10 10 0 0 1 10 10v46"/>
+                  <path d="M76 124V96a10 10 0 0 1 10-10h68a10 10 0 0 1 10 10v28"/>
+                  <path d="M46 148c10 8 20 8 30 0s20-8 30 0 20 8 30 0 20-8 30 0 20 8 30 0"/>
+                  <path d="M76 100c8 6 16 6 24 0s16-6 24 0 16 6 24 0"/>
+                  <path d="M104 86V66"/>
+                  <path d="M120 86V58"/>
+                  <path d="M136 86V66"/>
+                </g>
+                <g class="cake__flames" fill="#F3DFE1">
+                  <ellipse cx="104" cy="59" rx="4" ry="7.5"/>
+                  <ellipse cx="120" cy="51" rx="4" ry="7.5"/>
+                  <ellipse cx="136" cy="59" rx="4" ry="7.5"/>
+                </g>
+              </svg>
+            </div>
+
+            <button class="btn btn--pink" id="wishBtn" type="button">Make A Wish</button>
+          </div>
+        </div>
+
+        <ul class="wishes" id="wishes" aria-hidden="true"></ul>
+      </div>
+      <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- ============ 09 · FINALE ============ -->
+    <section class="scene scene--finale" id="finale" data-nav="To More Memories">
+      <div class="finale__media" aria-hidden="true">
+        <img id="finaleImg" alt="" loading="lazy" decoding="async">
+      </div>
+
+      <div class="scene__inner finale">
+        <p class="scene__label scene__label--light"><span>09</span> To More Memories</p>
+        <h2 class="finale__title" id="finaleTitle"></h2>
+        <p class="finale__text" id="finaleText"></p>
+        <p class="finale__name" id="finaleName"></p>
+        <button class="btn btn--ghost" id="backTop" type="button">Back To The Beginning</button>
+      </div>
+
+      <footer class="footer">
+        <p id="footerNote"></p>
+        <p id="footerDate"></p>
+      </footer>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeri foto" hidden>
+  <button class="lightbox__close" id="lbClose" type="button" aria-label="Tutup">&times;</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="Foto sebelumnya">&#8249;</button>
+  <figure class="lightbox__figure">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Foto berikutnya">&#8250;</button>
+</div>
+
+<!-- ===================== FAILSAFE ===================== -->
+<script>
+  /* Bila modul inti gagal dimuat (mis. content.js 404 atau error sintaks),
+     halaman tidak boleh terkunci permanen di opening cover. */
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var gift = document.getElementById('gift');
+      var cover = document.getElementById('cover');
+      var site = document.getElementById('site');
+
+      /* 1. Modul inti gagal → buka situs langsung, jangan terkunci. */
+      if (!window.__appReady) {
+        if (gift) gift.style.display = 'none';
+        if (cover && cover.style.display !== 'none') cover.style.display = 'none';
+        if (site) site.removeAttribute('inert');
+        document.documentElement.classList.remove('is-scroll-locked');
+        document.body.classList.remove('is-scroll-locked');
+        return;
+      }
+
+      /* 2. Layar hadiah gagal dimuat → lewati ke Opening Cover. */
+      if (!window.__giftReady) {
+        if (gift) gift.style.display = 'none';
+        if (cover) {
+          cover.classList.remove('is-pending');
+          cover.removeAttribute('inert');
+          cover.removeAttribute('aria-hidden');
+        }
+      }
+    }, 3500);
+  });
+</script>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="src/data/content.js" defer></script>
+<script src="src/js/utils.js" defer></script>
+<script src="src/js/countdown.js" defer></script>
+<script src="src/js/music.js" defer></script>
+<script src="src/js/gallery.js" defer></script>
+<script src="src/js/navigation.js" defer></script>
+<script src="src/data/opening-photos.js" defer></script>
+<script src="src/js/opening-frames.js" defer></script>
+<script src="src/js/animations.js" defer></script>
+<script src="src/js/main.js" defer></script>
+<!-- [BARU] layar Gift Surprise: setelah main.js (memakai App.music & GSAP) -->
+<script src="src/js/gift.js" defer></script>
+<!-- [BARU] layer sinematik: harus setelah main.js -->
+<script src="src/js/cinematic.js" defer></script>
+</body>
+</html>

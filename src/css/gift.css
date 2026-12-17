@@ -1,0 +1,437 @@
+/* =========================================================
+   GIFT SURPRISE — A Little Surprise For You
+   Layer tambahan Matcha in Bloom. Semua class berawalan .gift__
+   agar tidak berbenturan dengan CSS lain.
+   Palet: deep matcha #405846 · sage #B4C2A6 · soft pink #F3DFE1
+          dusty rose #D9A6AD · ivory #FBF9F4
+   ========================================================= */
+
+.gift {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  color: var(--ivory);
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 38%, #4c6653 0%, #405846 46%, #2f4436 100%);
+  opacity: 1;
+  will-change: opacity;
+}
+.gift[hidden] { display: none !important; }
+
+.gift__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 36% 40% at 50% 52%, rgba(243, 223, 225, .16), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 112%, rgba(18, 28, 21, .55), transparent 70%);
+}
+
+.gift__ornaments {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gift__orn {
+  position: absolute;
+  color: var(--sage);
+  opacity: .2;
+}
+.gift__orn--tl { top: -34px; left: -30px; width: clamp(110px, 20vw, 190px); transform: rotate(16deg); }
+.gift__orn--br { bottom: -34px; right: -30px; width: clamp(110px, 20vw, 190px); transform: rotate(198deg); }
+.gift__orn--fl { bottom: 14%; left: 8%; width: clamp(36px, 6vw, 62px); opacity: .3; color: var(--dusty-pink); }
+.gift__orn--fr { top: 16%; right: 9%; width: clamp(36px, 6vw, 62px); opacity: .28; color: var(--dusty-pink); }
+
+.gift__inner {
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 6px 0;
+}
+
+.gift__title {
+  max-width: 12em;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 6.2vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -.01em;
+  color: var(--ivory);
+  text-wrap: balance;
+  text-shadow: 0 16px 40px rgba(14, 24, 17, .45);
+}
+.gift__title em {
+  font-style: italic;
+  color: var(--soft-pink);
+}
+
+.gift__subtitle {
+  margin-top: clamp(8px, 1.8vh, 14px);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(.95rem, 1.7vw, 1.12rem);
+  letter-spacing: .02em;
+  color: rgba(251, 249, 244, .78);
+}
+
+/* ---------------------------------------------------------
+   KOTAK HADIAH 3D
+   Semua ukuran memakai em; font-size tombol menjadi skala
+   tunggal sehingga kotak ikut mengecil di layar HP.
+   --------------------------------------------------------- */
+.gift__box {
+  position: relative;
+  display: block;
+  width: 22.5em;
+  height: 21.5em;
+  font-size: clamp(7.6px, 2.2vw, 11px);
+  margin: clamp(10px, 2vh, 22px) auto clamp(10px, 2vh, 18px);
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 78em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  outline-offset: 6px;
+}
+
+.gift__box-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transform: rotateX(-10deg) rotateY(-18deg);
+  will-change: transform;
+}
+
+.gift__shadow {
+  position: absolute;
+  left: 50%;
+  top: 19.1em;
+  width: 17em;
+  height: 2.4em;
+  margin-left: -8.5em;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+    rgba(12, 21, 15, .62) 0%, rgba(12, 21, 15, .26) 46%, rgba(12, 21, 15, 0) 72%);
+  pointer-events: none;
+}
+
+/* ---- badan kotak ---- */
+.gift__body,
+.gift__lid {
+  display: block;
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.gift__body {
+  left: 3.5em;
+  top: 7em;
+  width: 15em;
+  height: 12em;
+}
+.gift__face {
+  display: block;
+  position: absolute;
+}
+.gift__face--front {
+  inset: 0;
+  transform: translateZ(2.25em);
+  border-radius: .45em;
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(155deg, #FDFBF7 0%, #F6E7E4 46%, #ECD3D5 100%);
+  box-shadow:
+    inset 0 0 0 .12em rgba(255, 255, 255, .35),
+    inset 0 -1.4em 2em rgba(189, 129, 140, .16);
+}
+.gift__face--right {
+  top: 0;
+  left: 100%;
+  width: 4.5em;
+  height: 12em;
+  transform-origin: left center;
+  transform: translateZ(2.25em) rotateY(90deg);
+  border-radius: .2em .45em .45em .2em;
+  background: linear-gradient(90deg, #D9A6AD 0%, #C48F97 55%, #AE7A84 100%);
+  box-shadow: inset 0 0 1.6em rgba(120, 70, 80, .22);
+}
+.gift__face--top {
+  top: 0;
+  left: 0;
+  width: 15em;
+  height: 4.5em;
+  transform-origin: center top;
+  transform: translateZ(-2.25em) rotateX(90deg);
+  background: radial-gradient(ellipse 70% 90% at 50% 60%,
+    #FFF1D6 0%, #F8D9BE 32%, #C9A0A0 72%, #8E6F73 100%);
+  box-shadow: inset 0 0 1.4em rgba(60, 38, 42, .45);
+}
+
+/* ---- tutup kotak (hinge di tepi belakang) ---- */
+.gift__lid {
+  left: 2.6em;
+  top: 2.6em;
+  width: 16.8em;
+  height: 5.6em;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.gift__lid-front {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 16.8em;
+  height: 2.5em;
+  transform: translateZ(2.7em);
+  border-radius: .4em;
+  background: linear-gradient(155deg, #FFFDF9 0%, #F8E9E6 50%, #EFD8DA 100%);
+  box-shadow:
+    inset 0 0 0 .12em rgba(255, 255, 255, .4),
+    inset 0 -.7em 1.2em rgba(189, 129, 140, .16),
+    0 .2em .4em rgba(60, 40, 44, .12);
+}
+.gift__lid-top {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16.8em;
+  height: 5.6em;
+  transform-origin: center bottom;
+  transform: translateZ(2.7em) rotateX(90deg);
+  border-radius: .4em .4em 0 0;
+  background: linear-gradient(135deg, #FFFDF9 0%, #F7E8E5 46%, #EAD1D4 100%);
+  box-shadow:
+    inset 0 0 0 .12em rgba(255, 255, 255, .45),
+    inset 0 0 2em rgba(217, 166, 173, .28);
+}
+
+/* ---- pita ---- */
+.gift__ribbon-v {
+  display: block;
+  position: absolute;
+  left: 9.7em;
+  top: 2.7em;
+  width: 2.6em;
+  height: 17.3em;
+  transform: translateZ(2.95em);
+  border-radius: .25em;
+  background: linear-gradient(90deg, #EBC9CE 0%, #F9EBEC 42%, #F3DFE1 58%, #DCA9B0 100%);
+  box-shadow: 0 .1em .35em rgba(70, 40, 46, .18), inset .1em 0 0 rgba(255, 255, 255, .5);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.gift__ribbon-h {
+  display: block;
+  position: absolute;
+  left: 3.2em;
+  top: 12em;
+  width: 15.6em;
+  height: 2.4em;
+  transform: translateZ(2.55em);
+  border-radius: .2em;
+  background: linear-gradient(180deg, #F9EBEC 0%, #F3DFE1 46%, #D9A6AD 100%);
+  box-shadow: 0 .15em .4em rgba(70, 40, 46, .18), inset 0 .1em 0 rgba(255, 255, 255, .5);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ---- pita simpul (bow) ---- */
+.gift__bow {
+  display: block;
+  position: absolute;
+  left: 8em;
+  top: 1.8em;
+  width: 6.5em;
+  height: 3.8em;
+  transform: translateZ(3.1em);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.gift__bow::before,
+.gift__bow::after {
+  content: "";
+  position: absolute;
+  top: .1em;
+  width: 3.1em;
+  height: 3em;
+  border: .8em solid #F1D6DA;
+  border-radius: 62% 62% 55% 55% / 68% 68% 42% 42%;
+  background: linear-gradient(140deg,
+    rgba(255, 255, 255, .55) 0%, rgba(243, 223, 225, .25) 60%, rgba(217, 166, 173, .35) 100%);
+  box-shadow:
+    inset 0 0 .7em rgba(189, 129, 140, .35),
+    0 .3em .6em rgba(50, 30, 35, .25);
+}
+.gift__bow::before { left: 0; transform: rotate(-24deg); }
+.gift__bow::after { right: 0; transform: rotate(24deg); }
+.gift__bow-knot {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 1.1em;
+  width: 1.6em;
+  height: 1.6em;
+  margin-left: -.8em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFF6F6 0%, #F3DFE1 45%, #C7919A 100%);
+  box-shadow: 0 .2em .5em rgba(50, 30, 35, .3), inset 0 0 .3em rgba(255, 255, 255, .6);
+  z-index: 2;
+}
+
+/* ---- ornamen bunga minimalis di badan kotak ---- */
+.gift__flower {
+  display: block;
+  position: absolute;
+  left: 5em;
+  top: 15em;
+  width: 3.2em;
+  height: 3.2em;
+  transform: translateZ(2.4em);
+  color: #C79AA1;
+  opacity: .9;
+  pointer-events: none;
+}
+.gift__flower svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---- cahaya lembut dari dalam kotak ---- */
+.gift__light {
+  display: block;
+  position: absolute;
+  left: calc(50% - 7.5em);
+  top: 3.2em;
+  width: 15em;
+  height: 15em;
+  opacity: 0;
+  transform-origin: 50% 62%;
+  background: radial-gradient(ellipse 50% 55% at 50% 42%,
+    rgba(255, 245, 219, .95) 0%,
+    rgba(255, 228, 196, .55) 38%,
+    rgba(255, 220, 190, 0) 72%);
+  filter: blur(.35em);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ---- tombol Tap to Open ---- */
+.gift__cta {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: .9em;
+  margin-top: clamp(6px, 1.6vh, 14px);
+  padding: 15px 34px;
+  border: 1px solid rgba(251, 249, 244, .5);
+  border-radius: 999px;
+  color: var(--ivory);
+  background: rgba(251, 249, 244, .06);
+  font-family: var(--font-body);
+  font-size: .62rem;
+  font-weight: 400;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background .4s var(--ease-soft),
+    color .4s var(--ease-soft),
+    border-color .4s var(--ease-soft),
+    transform .4s var(--ease-soft);
+}
+.gift__cta::before,
+.gift__cta::after {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+}
+.gift__cta:hover {
+  background: var(--ivory);
+  color: var(--deep-matcha);
+  border-color: var(--ivory);
+  transform: translateY(-2px);
+}
+.gift__cta:disabled,
+.gift__box:disabled { cursor: default; }
+.gift__box:disabled { pointer-events: none; }
+
+/* ---- confetti & kelopak ---- */
+.gift__fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ---- kilau transisi menuju Opening Cover ---- */
+.gift__flash {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(255, 248, 235, .96) 0%,
+    rgba(243, 223, 225, .7) 38%,
+    rgba(64, 88, 70, 0) 74%);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .gift__box { font-size: clamp(7px, 2.3vw, 10px); }
+  .gift__title { font-size: clamp(1.9rem, 9.6vw, 2.7rem); }
+  .gift__cta {
+    padding: 14px 28px;
+    font-size: .58rem;
+    letter-spacing: .24em;
+  }
+  .gift__orn--fl,
+  .gift__orn--fr { display: none; }
+}
+
+@media (max-height: 640px) {
+  .gift__box {
+    font-size: clamp(5.8px, 1.55vh + 1vw, 9.5px);
+    margin-top: 6px;
+    margin-bottom: 6px;
+  }
+  .gift__title { font-size: clamp(1.5rem, 5vh, 2.4rem); }
+  .gift__subtitle { margin-top: 6px; font-size: .92rem; }
+  .gift__cta { padding: 12px 26px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gift__box-inner { transform: rotateX(-8deg) rotateY(-18deg); }
+  .gift__cta { transition: none !important; }
+  .gift__cta:hover { transform: none; }
+}

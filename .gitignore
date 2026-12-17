@@ -1,0 +1,25 @@
+
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Backup
+*.bak
+
+# Temporary testing files
+.tmp-*/
+.tmp-*
+cdp-opening-check1.cjs
+opening-frames-bundle.js
+
+# Operating system
+.DS_Store
+Thumbs.db

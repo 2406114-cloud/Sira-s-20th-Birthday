@@ -1,0 +1,260 @@
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------- <= 1024px ---------- */
+@media (max-width: 1024px) {
+  .hero__media { max-width: 340px; }
+  .intro__grid { grid-template-columns: 1fr; align-items: start; }
+  .intro__figure { justify-self: start; rotate: 1.2deg; }
+  .little-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .little-card:nth-child(1),
+  .little-card:nth-child(6) { grid-column: span 2; }
+  .wishes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- <= 900px ---------- */
+@media (max-width: 900px) {
+  /* Navigasi tetap tersedia di mobile: dot vertikal menjadi bar horizontal
+     di bagian bawah layar (memperhitungkan safe-area iOS). */
+  .dot-nav {
+    top: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    flex-direction: row;
+    align-items: center;
+    gap: 13px;
+    padding: 10px 15px;
+    z-index: 830;
+  }
+  .dot-nav button { width: 9px; height: 9px; }
+  .dot-nav button.is-active { transform: scale(1.25); }
+
+  /* ruang agar footer tidak tertutup bar navigasi */
+  .scene--finale { padding-bottom: calc(clamp(76px, 12vh, 150px) + 58px); }
+
+  /* scroll cue digeser ke atas supaya tidak bertumpuk dengan dot navigation */
+  .scroll-cue { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: clamp(38px, 7vw, 54px);
+    text-align: center;
+  }
+  .hero__body { display: flex; flex-direction: column; align-items: center; }
+  .hero__text { margin-left: auto; margin-right: auto; }
+  .hero__media { max-width: 320px; order: -1; }
+  .hero__media::before { inset: -12px; }
+  .countdown { margin-left: auto; margin-right: auto; }
+  .hero__meta { justify-content: center; }
+
+  .intro__statement { max-width: 100%; }
+
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .gal-item { grid-column: span 1 !important; align-self: auto !important; }
+  .gal-item::before { display: none; }
+
+  .little-grid { grid-template-columns: 1fr; }
+  .little-card:nth-child(1),
+  .little-card:nth-child(6) { grid-column: span 1; }
+
+  .wishes { grid-template-columns: 1fr; }
+
+  .lightbox {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  /* tombol navigasi tetap ada, diposisikan di tepi gambar */
+  .lightbox__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px; height: 40px;
+    font-size: 1.4rem;
+    background: rgba(28, 38, 31, .55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .lightbox__nav--prev { left: 6px; }
+  .lightbox__nav--next { right: 6px; }
+  .lightbox__figure img { max-height: 68vh; }
+}
+
+/* ---------- <= 720px ---------- */
+@media (max-width: 1200px) {
+  .opening-frame--frame-03,
+  .opening-frame--frame-05 { display: none; }
+}
+
+@media (max-width: 900px) {
+  /* Bingkai 1 dan 4 tetap menempel pinggiran; 2 dan 3 sembunyi.
+     Ini memperkecil jumlah bingkai di HP tanpa menutupi teks. */
+  .opening-frame--frame-02,
+  .opening-frame--frame-03,
+  .opening-frame--frame-05 { display: none; }
+
+  .opening-frame--frame-01 {
+    left: -28px;
+    top: 7%;
+    width: 82px;
+    margin-top: 0;
+    opacity: .48;
+  }
+  .opening-frame--frame-01 .opening-frame__frame { padding: 7px 7px 22px; }
+
+  .opening-frame--frame-04 {
+    right: -28px;
+    bottom: 5%;
+    width: 72px;
+    opacity: .48;
+  }
+  .opening-frame--frame-04 .opening-frame__frame { padding: 6px 6px 22px; }
+}
+
+@media (max-width: 720px) {
+  .scene { padding-top: clamp(64px, 10vh, 96px); padding-bottom: clamp(64px, 10vh, 96px); }
+  .scene__label { font-size: .56rem; letter-spacing: .28em; gap: 10px; }
+  .scene__label::after { width: 36px; }
+
+  .eyebrow { font-size: .56rem; letter-spacing: .3em; }
+  .btn { padding: 15px 30px; font-size: .58rem; letter-spacing: .22em; }
+
+  .cover__name { font-size: clamp(2.7rem, 13vw, 4.4rem); }
+  .cover__date { font-size: .58rem; letter-spacing: .3em; }
+  .cover__note { font-size: .82rem; }
+  .ornament--fl, .ornament--fr, .ornament--rm, .ornament--rmf { display: none; }
+
+  /* pada layar sempit, bingkai opening hanya menempel di pinggiran
+     supaya nama, tanggal, countdown, dan tombol tetap fokus di tengah. */
+  .opening-frame--frame-02,
+  .opening-frame--frame-03,
+  .opening-frame--frame-05 { display: none; }
+
+  .opening-frame--frame-01 {
+    left: -30px;
+    top: 8%;
+    width: 88px;
+    margin-top: 0;
+    opacity: .46;
+  }
+  .opening-frame--frame-01 .opening-frame__frame { padding: 7px 7px 22px; }
+
+  .opening-frame--frame-04 {
+    right: -26px;
+    bottom: 6%;
+    width: 74px;
+    opacity: .46;
+  }
+  .opening-frame--frame-04 .opening-frame__frame { padding: 6px 6px 22px; }
+
+  .cover__countdown { width: min(336px, 100%); }
+
+  .music-btn { padding: 9px 14px 9px 11px; font-size: .52rem; letter-spacing: .18em; gap: 8px; }
+  .music-btn__label { display: none; }
+
+  .hero__num { font-size: clamp(3rem, 16vw, 5rem); right: 0; }
+  .hero__name { font-size: clamp(2.4rem, 11vw, 3.6rem); }
+  .hero__headline { font-size: clamp(1.1rem, 5vw, 1.4rem); }
+  .hero__text { font-size: .92rem; }
+  .countdown { max-width: 100%; gap: 6px; }
+  .countdown__cell { padding: 10px 2px 8px; border-radius: 8px; }
+  .countdown__label { font-size: .45rem; letter-spacing: .12em; }
+
+  .intro__statement { font-size: clamp(1.65rem, 8vw, 2.4rem); }
+
+  .gallery { gap: 12px; }
+  .gal-item { padding: 6px 6px 0; }
+  .gal-item__cap { font-size: .88rem; padding: 6px 2px 10px; }
+
+  .timeline { padding-left: 30px; }
+  .timeline__line { left: 4px; }
+  .tl-item__dot { left: -30px; width: 9px; height: 9px; }
+  .tl-item__text { font-size: .92rem; }
+
+  .letter-card { padding: 26px 20px; border-radius: 4px; }
+  .letter-card__body p { font-size: .95rem; line-height: 1.85; }
+  .envelope { width: min(320px, 82vw); }
+
+  .birthday__title { font-size: clamp(1.9rem, 9vw, 2.9rem); }
+  .birthday__twenty { font-size: clamp(9rem, 46vw, 16rem); }
+  .wish { padding: 18px; }
+
+  .finale__title { font-size: clamp(1.8rem, 8.4vw, 2.7rem); }
+  .footer { font-size: .52rem; letter-spacing: .22em; }
+
+  .lightbox { padding: 12px; }
+  .lightbox__figure img { max-height: 62vh; }
+}
+
+/* ---------- <= 480px ---------- */
+@media (max-width: 480px) {
+  .cover__name { font-size: clamp(2.4rem, 13.5vw, 3.4rem); }
+  .cover__rule { height: 30px; margin: 14px auto; }
+  .cover__turning::before,
+  .cover__turning::after { width: 22px; }
+  .opening-frame--frame-02,
+  .opening-frame--frame-03,
+  .opening-frame--frame-05 { display: none; }
+  .opening-frame--frame-01 {
+    left: -24px;
+    top: 6%;
+    width: 74px;
+    opacity: .42;
+  }
+  .opening-frame--frame-01 .opening-frame__frame { padding: 6px 6px 18px; }
+  .opening-frame--frame-04 {
+    right: -20px;
+    bottom: 3%;
+    width: 60px;
+    opacity: .44;
+  }
+  .opening-frame--frame-04 .opening-frame__frame { padding: 4px 4px 16px; }
+
+  .cover__countdown { gap: 5px; }
+  .cover__countdown .countdown__cell { padding: 10px 2px 8px; border-radius: 7px; }
+
+  .hero__media { max-width: 260px; }
+  .scene__title { font-size: clamp(1.8rem, 8.6vw, 2.6rem); }
+
+  .gal-item { padding: 5px 5px 0; }
+  .gal-item__cap { font-size: .8rem; }
+
+  .envelope { width: 78vw; }
+  .envelope__seal { width: 36px; height: 36px; font-size: 1rem; }
+}
+
+/* ---------- Layar pendek: rapatkan tanpa menyembunyikan isi ---------- */
+@media (max-height: 760px) {
+  .cover__content { padding: 18px clamp(16px, 4vw, 34px); }
+  .eyebrow { margin-bottom: 10px; }
+  .cover__turning { margin: 8px 0 12px; }
+  .cover__rule { height: clamp(18px, 3.2vh, 34px); margin: 10px auto; }
+  .cover__name { font-size: clamp(2.4rem, 10.5vh, 5.8rem); }
+  .cover__note { margin-top: 8px; font-size: .9rem; line-height: 1.5; }
+  .cover__countdown { margin-top: clamp(12px, 2.4vh, 20px); }
+  .cover__countdown .countdown__cell { padding: 9px 3px 8px; }
+  .cover__actions { margin-top: clamp(14px, 3vh, 24px); }
+  .cover .btn { padding: 13px 28px; }
+}
+
+/* ---------- Sangat pendek (landscape HP / jendela kecil) ---------- */
+@media (max-height: 620px) {
+  .cover__content { padding: 12px 18px; }
+  .cover__collage { display: none; }
+  .cover__turning { margin: 4px 0 8px; font-size: .9rem; }
+  .cover__rule { display: none; }
+  .cover__name { font-size: clamp(1.95rem, 8.4vh, 2.9rem); }
+  .cover__note { margin-top: 6px; font-size: .8rem; line-height: 1.4; }
+  .cover__countdown { margin-top: 10px; width: min(320px, 100%); }
+  .cover__countdown .countdown__cell { padding: 7px 2px 5px; }
+  .cover__countdown .countdown__num { font-size: 1.15rem; }
+  .cover__actions { margin-top: 10px; }
+  .cover .btn { padding: 12px 24px; }
+}
+
+/* ---------- Hover hanya untuk perangkat yang mendukung ---------- */
+@media (hover: none) {
+  .btn:hover { transform: none; }
+}
